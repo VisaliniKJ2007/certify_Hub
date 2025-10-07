@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertifyHub - Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="page-login">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">CertifyHub</a>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="index.html">Home</a>
+        <a href="completed.html">Certifications Completed</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-hero">
+      <div class="auth-visual card">
+        <div class="quote">
+          <div class="quote-icon">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=60&auto=format&fit=crop" alt="Quote icon" class="quote-image">
+          </div>
+          <p id="quote-text" style="font-size:18px; margin:0 0 10px;">Learning never exhausts the mind.</p>
+          <span id="quote-author" class="muted">— Leonardo da Vinci</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop" alt="Study desk" class="auth-image">
+      </div>
+      <section class="card auth-card">
+        <div class="auth-header">
+          <div class="auth-icon">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=60&auto=format&fit=crop" alt="Welcome icon" class="welcome-image">
+          </div>
+          <div>
+            <h2 style="font-size:28px;">Welcome</h2>
+            <p class="muted">Sign in or create an account to explore certifications and recommendations.</p>
+          </div>
+        </div>
+        
+        <div id="session-status" class="session-status" style="display: none;">
+          <div class="status-content">
+            <span class="status-icon">✅</span>
+            <span class="status-text">You are currently logged in as <strong id="current-user"></strong></span>
+          </div>
+          <div class="status-actions">
+            <button id="continue-btn" class="btn primary">Continue to Dashboard</button>
+            <button id="logout-current-btn" class="btn subtle">Logout</button>
+          </div>
+        </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="signin">Sign In</button>
+        <button class="tab-btn" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="signin-form" class="form tab-content active">
+        <div class="form-row">
+          <label for="si-name">Name</label>
+          <input id="si-name" name="name" type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-row">
+          <label for="si-email">Email</label>
+          <input id="si-email" name="email" type="email" placeholder="jane@example.com" required>
+        </div>
+        <button class="btn primary full" type="submit">Continue</button>
+      </form>
+
+      <form id="signup-form" class="form tab-content" style="display:none;">
+        <div class="form-row">
+          <label for="su-name">Full name</label>
+          <input id="su-name" name="name" type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-row">
+          <label for="su-email">Email</label>
+          <input id="su-email" name="email" type="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-row">
+          <label for="su-password">Password</label>
+          <input id="su-password" name="password" type="password" placeholder="At least 8 characters" required>
+        </div>
+        <button class="btn primary full" type="submit">Create account</button>
+      </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">Education Technology • Smart Certification Recommendation Platform</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

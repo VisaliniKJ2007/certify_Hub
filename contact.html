@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertifyHub - Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="page-contact">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">CertifyHub</a>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="home.html">Home</a>
+        <a href="completed.html">Certifications Completed</a>
+        <a href="contact.html">Contact Us</a>
+        <button id="logout-btn" class="btn subtle">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="margin:20px 0;">
+      <div class="contact-header">
+        <div class="contact-icon">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=80&auto=format&fit=crop" alt="Contact us" class="contact-main-image">
+        </div>
+        <div>
+          <h2>Contact us</h2>
+          <p class="muted">Have feedback or questions? Send us a note.</p>
+        </div>
+      </div>
+      <form id="contact-form" class="form">
+        <div class="form-row">
+          <label for="c-name">👤 Name</label>
+          <input id="c-name" type="text" required>
+        </div>
+        <div class="form-row">
+          <label for="c-email">📧 Email</label>
+          <input id="c-email" type="email" required>
+        </div>
+        <div class="form-row">
+          <label for="c-message">💬 Message</label>
+          <input id="c-message" type="text" placeholder="How can we help?" required>
+        </div>
+        <button class="btn primary" type="submit">📤 Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">Education Technology • Smart Certification Recommendation Platform</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

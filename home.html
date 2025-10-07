@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertifyHub - Discover Certifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="page-home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">CertifyHub</a>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="home.html">Home</a>
+        <a href="completed.html">Certifications Completed</a>
+        <a href="contact.html">Contact Us</a>
+        <div class="user-profile">
+          <button id="user-menu-btn" class="btn user-menu-button">
+            <span class="user-avatar">👤</span>
+            <span id="user-name-display">User</span>
+            <span class="dropdown-arrow">▼</span>
+          </button>
+          <div id="user-dropdown" class="user-dropdown">
+            <div class="dropdown-item">
+              <span class="dropdown-icon">👤</span>
+              <span id="dropdown-user-name">User Name</span>
+            </div>
+            <div class="dropdown-item">
+              <span class="dropdown-icon">📧</span>
+              <span id="dropdown-user-email">user@email.com</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item">
+              <span class="dropdown-icon">📋</span>
+              <a href="completed.html">My Certifications</a>
+            </div>
+            <div class="dropdown-item">
+              <span class="dropdown-icon">⚙️</span>
+              <a href="contact.html">Settings</a>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item logout-item">
+              <span class="dropdown-icon">🚪</span>
+              <button id="logout-btn" class="logout-link">Logout</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero hero-wide">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="user-welcome">
+            <span id="user-info" class="user-info"></span>
+          </div>
+          <h2 style="font-size:32px; line-height:1.25;">Discover certifications that actually advance your skills</h2>
+          <p class="muted" style="font-size:16px;">Search, compare costs, verify credibility, and never miss a deadline.</p>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" alt="Professional team learning and collaborating" class="hero-main-image">
+        </div>
+      </div>
+      <div class="search-bar large">
+        <input id="search-input" type="search" placeholder="Search certifications, skills, platforms...">
+        <select id="sort-select">
+          <option value="all">All</option>
+          <option value="rating-desc">Top rated</option>
+          <option value="rating-asc">Lowest rated</option>
+          <option value="cost-asc">Lowest cost</option>
+          <option value="cost-desc">Highest cost</option>
+          <option value="deadline">Upcoming deadline</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar card">
+        <div class="sidebar-header">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=50&auto=format&fit=crop" alt="Filter icon" class="sidebar-icon">
+          <h3 style="margin-top:0;">Refine</h3>
+        </div>
+        <div class="filters column">
+          <label><input type="checkbox" id="filter-free"> <span class="filter-icon">💰</span> Free only</label>
+          <label><input type="checkbox" id="filter-recommended"> <span class="filter-icon">👨‍🏫</span> Faculty recommended</label>
+          <label><input type="checkbox" id="filter-credible"> <span class="filter-icon">✅</span> High credibility</label>
+          <label>
+            <span class="filter-icon">⭐</span> Rating
+            <select id="filter-rating" style="display:block; width:100%; margin-top:6px; padding:10px; border:1px solid var(--border); border-radius:10px; background:#fff;">
+              <option value="all">All ratings</option>
+              <option value="4.5">4.5+ stars</option>
+              <option value="4.0">4.0+ stars</option>
+              <option value="3.5">3.5+ stars</option>
+            </select>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <div class="sidebar-section-header">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=50&auto=format&fit=crop" alt="Skills icon" class="sidebar-icon">
+          <h4>Popular skills</h4>
+        </div>
+        <div id="skill-chips" class="chips"></div>
+        <div class="divider"></div>
+        <div class="sidebar-section-header">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=50&auto=format&fit=crop" alt="Deadline icon" class="sidebar-icon">
+          <h4>Deadlines</h4>
+        </div>
+        <section id="alerts" class="alerts"></section>
+      </aside>
+
+      <section class="content">
+        <section class="featured card">
+          <div class="featured-header">
+            <div class="featured-icon">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Star icon" class="featured-star">
+            </div>
+            <div class="featured-text">
+              <h3>Featured pick</h3>
+              <p class="muted">Curated based on rating, credibility, and faculty signals.</p>
+            </div>
+          </div>
+          <div id="featured-slot"></div>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div class="section-icon">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=50&auto=format&fit=crop" alt="Certifications icon" class="section-main-icon">
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;">All certifications</h3>
+              <p class="muted" style="margin:0 0 14px;">Use the sidebar to filter. Sort results with the dropdown above.</p>
+            </div>
+          </div>
+          <section id="courses-grid" class="grid spacious"></section>
+        </section>
+      </section>
+    </section>
+
+    <!-- Additional Visual Section -->
+    <section class="visual-showcase">
+      <div class="showcase-content">
+        <div class="showcase-text">
+          <h3>Why Choose CertifyHub?</h3>
+          <p class="muted">We help you make informed decisions about your professional development journey.</p>
+        </div>
+        <div class="showcase-images">
+          <div class="showcase-item">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=200&auto=format&fit=crop" alt="Professional learning" class="showcase-img">
+            <span>Expert Curation</span>
+          </div>
+          <div class="showcase-item">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=200&auto=format&fit=crop" alt="Quality assurance" class="showcase-img">
+            <span>Quality Verified</span>
+          </div>
+          <div class="showcase-item">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Success stories" class="showcase-img">
+            <span>Proven Results</span>
+          </div>
+        </div>
+      </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">Education Technology • Smart Certification Recommendation Platform</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
